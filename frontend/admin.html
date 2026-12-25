@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mahesh Bainoor - Portfolio Admin CMS">
+    <title>Portfolio CMS | Mahesh Bainoor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LOGIN -->
+    <section id="login-section" class="cms-login-section">
+        <div class="cms-login-card">
+            <div class="brand-badge">CMS</div>
+            <h1>Portfolio Admin</h1>
+            <p class="cms-subtitle">Sign in to manage projects, certificates, and profile settings.</p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" placeholder="Enter username" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                <button id="forgot-password" type="button" class="link-btn">Forgot password?</button>
+                <p id="login-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-section" class="cms-shell" hidden>
+        <aside class="cms-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-badge">MB</div>
+                <div>
+                    <strong>Mahesh CMS</strong>
+                    <span>Admin Portal</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Admin Navigation">
+                <button type="button" class="nav-item active" data-tab="projects">Projects</button>
+                <button type="button" class="nav-item" data-tab="certificates">Certificates</button>
+                <button type="button" class="nav-item" data-tab="profile">Profile &amp; Skills</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">View Public Site ↗</a>
+                <button id="logout-button" type="button" class="btn btn-ghost btn-full">Logout</button>
+            </div>
+        </aside>
+
+        <main class="cms-main">
+            <header class="cms-topbar">
+                <div>
+                    <h1 id="page-title">Projects</h1>
+                    <p class="cms-topbar-sub">Manage, edit, reorder, and preview your portfolio content.</p>
+                </div>
+                <div class="cms-topbar-actions">
+                    <button id="refresh-all" type="button" class="btn btn-outline">Refresh Data</button>
+                </div>
+            </header>
+
+            <!-- QUICK STATS BAR -->
+            <section class="stats-bar" aria-label="Portfolio statistics">
+                <div class="stat-card">
+                    <span class="stat-label">Total Projects</span>
+                    <strong id="stat-projects">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Certificates</span>
+                    <strong id="stat-certificates">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Skills Listed</span>
+                    <strong id="stat-skills">7</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Last Synced</span>
+                    <strong id="stat-updated">—</strong>
+                </div>
+            </section>
+
+            <!-- PROJECTS TAB -->
+            <section id="tab-projects" class="tab-panel active">
+                <div class="panel-toolbar">
+                    <input id="projects-search" type="search" class="search-input" placeholder="Search projects by name or tech...">
+                    <span class="toolbar-hint">Drag cards to reorder</span>
+                </div>
+
+                <div id="admin-projects-list" class="admin-projects-list">
+                    <p class="empty-message">Loading projects...</p>
+                </div>
+
+                <div class="cms-card">
+                    <div class="card-header-row">
+                        <h2 id="project-form-title">Add Project</h2>
+                        <button id="cancel-project-edit" type="button" class="btn btn-ghost" hidden>Cancel Edit</button>
+                    </div>
+
+                    <form id="project-form">
+                        <input id="editing-project-id" type="hidden" value="">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="project-name">Project Name</label>
+                                <input id="project-name" type="text" placeholder="Enter project name" autocomplete="off" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="project-github">GitHub URL</label>
+                                <input id="project-github" type="url" placeholder="https://github.com/username/project">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="project-description">Description</label>
+                            <textarea id="project-description" rows="4" placeholder="Enter project description" required></textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="project-technologies">Technologies</label>
+                                <input id="project-technologies" type="text" list="technologies-list" placeholder="C++, Python, AI, SQLite">
+                                <small>Separate technologies with commas.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="project-image">Project Image</label>
+                                <input id="project-image" type="file" accept="image/jpeg,image/png,image/webp">
+                                <small>JPG, PNG or WEBP. Live preview appears below.</small>
+                            </div>
+                        </div>
+
+                        <div id="project-image-preview-wrap" class="image-preview-wrap" hidden>
+                            <img id="project-image-preview" src="" alt="Project image preview">
+                            <button id="clear-project-image" type="button" class="btn btn-outline">Remove Image</button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="project-submit-btn" type="submit" class="btn btn-primary">Add Project</button>
+                        </div>
+                        <p id="project-status" class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- CERTIFICATES TAB -->
+            <section id="tab-certificates" class="tab-panel" hidden>
+                <div class="panel-toolbar">
+                    <input id="certificates-search" type="search" class="search-input" placeholder="Search certificates...">
+                </div>
+
+                <div id="admin-certificates-list" class="admin-certificates-list">
+                    <p class="empty-message">Loading certificates...</p>
+                </div>
+
+                <div class="cms-card">
+                    <div class="card-header-row">
+                        <h2 id="certificate-form-title">Upload Certificate</h2>
+                        <button id="cancel-certificate-edit" type="button" class="btn btn-ghost" hidden>Cancel Edit</button>
+                    </div>
+
+                    <form id="certificate-form">
+                        <input id="editing-certificate-id" type="hidden" value="">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="certificate-name">Certificate Name</label>
+                                <input id="certificate-name" type="text" placeholder="Enter certificate name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="certificate-file">Certificate PDF</label>
+                                <input id="certificate-file" type="file" accept=".pdf,application/pdf">
+                                <small>Required for new uploads. Optional when renaming.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="certificate-submit-btn" type="submit" class="btn btn-primary">Upload Certificate</button>
+                        </div>
+                        <p id="certificate-status" class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- PROFILE & SKILLS TAB -->
+            <section id="tab-profile" class="tab-panel" hidden>
+                <div class="cms-card">
+                    <div class="card-header-row">
+                        <h2>Profile &amp; Skills Editor</h2>
+                        <span class="badge">Saved locally + syncs if API supports it</span>
+                    </div>
+
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="profile-photo-input">Profile Photo (Updates Public Page)</label>
+                            <input id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+                            <small>Upload a portrait photo. Saved immediately and displayed on your public portfolio.</small>
+                        </div>
+
+                        <div id="profile-photo-preview-wrap" class="image-preview-wrap">
+                            <img id="profile-photo-preview" src="profile.jpg" alt="Profile photo preview">
+                            <button id="remove-profile-photo" type="button" class="btn btn-outline">Use Default Photo</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-photo-effect">Public Page Photo Effect</label>
+                            <select id="profile-photo-effect" class="cms-select">
+                                <option value="default">Grayscale → Color on Hover (Default)</option>
+                                <option value="color">Full Color</option>
+                                <option value="bw-contrast">High-Contrast B&amp;W</option>
+                                <option value="glow">Soft Editorial Glow</option>
+                                <option value="tilt">Editorial Tilt Frame</option>
+                            </select>
+                            <small>Changes the portrait effect on your public portfolio immediately.</small>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profile-name">Display Name</label>
+                                <input id="profile-name" type="text" value="Mahesh Bainoor">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profile-location">Location</label>
+                                <input id="profile-location" type="text" value="Bengaluru, IN">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-headline">Headline / Role</label>
+                            <input id="profile-headline" type="text" value="Software Developer & Builder">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-bio">About Bio</label>
+                            <textarea id="profile-bio" rows="4">I specialize in building responsive, interactive applications across the stack — from C++ and Java/Spring Boot backends to modern HTML, CSS, JavaScript, and React interfaces.</textarea>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input id="profile-email" type="email" value="maheshbainoor42@gmail.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profile-phone">Phone</label>
+                                <input id="profile-phone" type="text" value="+91 9964526962">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profile-skills">Skills</label>
+                            <input id="profile-skills" type="text" list="technologies-list" value="C++, HTML, CSS, JavaScript, React, SQLite, Git">
+                            <small>Separate skills with commas.</small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Profile Settings</button>
+                            <button id="reset-profile" type="button" class="btn btn-outline">Reset Defaults</button>
+                        </div>
+                        <p id="profile-status" class="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <datalist id="technologies-list">
+        <option value="C++">
+        <option value="Java">
+        <option value="Python">
+        <option value="JavaScript">
+        <option value="React">
+        <option value="Spring Boot">
+        <option value="SQLite">
+        <option value="HTML">
+        <option value="CSS">
+        <option value="Git">
+    </datalist>
+
+    <script src="admin.js"></script>
+</body>
+</html>

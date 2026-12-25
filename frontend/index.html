@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mahesh Bainoor — Developer Portfolio">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mahesh Bainoor | Developer Portfolio">
+    <meta property="og:description" content="Building responsive web applications, backend systems, and modern software with a focus on clarity, performance, and craft.">
+    <meta property="og:image" content="profile.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Mahesh Bainoor | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- =====================================
+         NAVBAR
+         ===================================== -->
+    <header class="navbar" id="navbar">
+        <a href="#home" class="logo">
+            MAHESH<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#timeline">Journey</a>
+                <a href="#projects">Works</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/Kittu268" target="_blank" rel="noopener noreferrer">GH</a>
+                <a href="https://www.linkedin.com/in/mahesh-bainoor-8042522a1/" target="_blank" rel="noopener noreferrer">LI</a>
+                <a href="https://www.credly.com/users/mahesh-bainoor" target="_blank" rel="noopener noreferrer">CR</a>
+            </div>
+        </nav>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- =====================================
+             HERO
+             ===================================== -->
+        <section id="home" class="hero">
+            <div class="hero-meta">
+                <span>PORTFOLIO / 2026</span>
+                <span>BENGALURU, IN</span>
+            </div>
+
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <p class="hero-kicker reveal">SOFTWARE DEVELOPER &amp; BUILDER</p>
+                    <h1 class="hero-title reveal">
+                        Mahesh<br>
+                        <em>Bainoor</em>
+                    </h1>
+                    <p class="hero-lead reveal">
+                        Building responsive web applications, backend systems, and modern
+                        software with a focus on clarity, performance, and craft.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a href="#projects" class="btn btn-primary">Explore Works</a>
+                        <a href="resume.pdf" download class="btn btn-outline">Download CV</a>
+                        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="hero-portrait reveal">
+                    <div class="portrait-frame">
+                        <img id="hero-profile-photo" src="profile.jpg" alt="Mahesh Bainoor portrait">
+                    </div>
+                    <span class="portrait-caption">FIG. 01 — MAHESH BAINOOR</span>
+                </div>
+            </div>
+
+            <div class="hero-footer">
+                <span class="scroll-cue">SCROLL TO EXPLORE ↓</span>
+                <span class="hero-index">01 — 05</span>
+            </div>
+        </section>
+
+        <!-- =====================================
+             ABOUT (SCROLL-EXPANDING MEDIA FRAME)
+             ===================================== -->
+        <section id="about" class="section about-section">
+            <div class="section-header">
+                <span class="section-index">01</span>
+                <span class="section-label">ABOUT</span>
+            </div>
+
+            <div class="about-grid">
+                <h2 class="editorial-heading reveal">
+                    Engineering clean, <em>purposeful</em> digital experiences.
+                </h2>
+
+                <div class="about-copy reveal">
+                    <p>
+                        I specialize in building responsive, interactive applications
+                        across the stack — from C++ and Java/Spring Boot backends to
+                        modern HTML, CSS, JavaScript, and React interfaces.
+                    </p>
+                    <p>
+                        I enjoy learning new technologies, solving real-world problems,
+                        and continuously refining how software looks, feels, and runs.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-value">C++ / JS</span>
+                            <span class="stat-label">Core Languages</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">Full-Stack</span>
+                            <span class="stat-label">Web &amp; APIs</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">SQLite</span>
+                            <span class="stat-label">Data Layer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="expanding-frame-wrap">
+                <div class="expanding-frame" id="expanding-frame">
+                    <div class="frame-grid-bg" aria-hidden="true"></div>
+                    <div class="frame-content">
+                        <span class="frame-tag">PHILOSOPHY</span>
+                        <p class="frame-quote">
+                            &ldquo;Simplicity is the ultimate sophistication.&rdquo;
+                        </p>
+                        <span class="frame-sub">CODE &middot; STRUCTURE &middot; CRAFT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             HORIZONTAL TIMELINE (SKILLS & JOURNEY)
+             ===================================== -->
+        <section id="timeline" class="section timeline-section">
+            <div class="section-header">
+                <span class="section-index">02</span>
+                <span class="section-label">STACK &amp; JOURNEY</span>
+                <span class="timeline-hint">DRAG OR SCROLL →</span>
+            </div>
+
+            <div class="timeline-track" id="timeline-track" tabindex="0" aria-label="Skills and journey timeline">
+                <article class="timeline-card">
+                    <span class="card-num">01</span>
+                    <h3>Languages</h3>
+                    <p>Strong foundations in systems programming and modern web scripting.</p>
+                    <div class="tag-row">
+                        <span>C++</span>
+                        <span>JavaScript</span>
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+                </article>
+
+                <article class="timeline-card">
+                    <span class="card-num">02</span>
+                    <h3>Frontend</h3>
+                    <p>Interactive, responsive user interfaces crafted with attention to typography and motion.</p>
+                    <div class="tag-row">
+                        <span>React</span>
+                        <span>Responsive UI</span>
+                        <span>Animations</span>
+                    </div>
+                </article>
+
+                <article class="timeline-card">
+                    <span class="card-num">03</span>
+                    <h3>Backend &amp; Data</h3>
+                    <p>REST APIs, authentication, file uploads, and persistent relational storage.</p>
+                    <div class="tag-row">
+                        <span>REST API</span>
+                        <span>Spring Boot</span>
+                        <span>SQLite</span>
+                    </div>
+                </article>
+
+                <article class="timeline-card">
+                    <span class="card-num">04</span>
+                    <h3>Tooling &amp; Cloud</h3>
+                    <p>Version control, deployment pipelines, and continuous learning on GCP.</p>
+                    <div class="tag-row">
+                        <span>Git</span>
+                        <span>Vercel</span>
+                        <span>Docker</span>
+                        <span>GCP</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =====================================
+             WORKS / PROJECTS (INTERACTIVE WHEEL)
+             ===================================== -->
+        <section id="projects" class="section projects-section">
+            <div class="section-header">
+                <span class="section-index">03</span>
+                <span class="section-label">SELECTED WORKS</span>
+                <div class="wheel-controls" aria-label="Project carousel controls">
+                    <button type="button" class="wheel-btn" id="works-prev" aria-label="Previous project">←</button>
+                    <span class="wheel-counter" id="works-counter">00 / 00</span>
+                    <button type="button" class="wheel-btn" id="works-next" aria-label="Next project">→</button>
+                </div>
+            </div>
+
+            <div class="works-stage">
+                <div id="public-projects-list" class="projects-wheel">
+                    <p class="empty-message">Loading projects...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             CERTIFICATES (LEDGER)
+             ===================================== -->
+        <section id="certificates" class="section certificates-section">
+            <div class="section-header">
+                <span class="section-index">04</span>
+                <span class="section-label">CERTIFICATES</span>
+            </div>
+
+            <h2 class="editorial-heading reveal">
+                Verified <em>credentials</em> &amp; learning.
+            </h2>
+
+            <div id="public-certificates-list" class="certificates-list">
+                <p class="empty-message">Loading certificates...</p>
+            </div>
+        </section>
+
+        <!-- =====================================
+             CONTACT
+             ===================================== -->
+        <section id="contact" class="section contact-section">
+            <div class="section-header">
+                <span class="section-index">05</span>
+                <span class="section-label">CONTACT</span>
+            </div>
+
+            <div class="contact-inner reveal">
+                <p class="hero-kicker">HAVE A PROJECT OR OPPORTUNITY?</p>
+                <h2 class="contact-title">
+                    Let&rsquo;s build<br>
+                    <em>something</em> together.
+                </h2>
+
+                <div class="contact-links">
+                    <a href="mailto:maheshbainoor42@gmail.com" class="contact-email">
+                        maheshbainoor42@gmail.com
+                    </a>
+                    <a href="tel:+919964526962" class="contact-phone">
+                        +91 9964526962
+                    </a>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="mailto:maheshbainoor42@gmail.com" class="btn btn-primary">Send Email</a>
+                    <a href="https://wa.me/919964526962" target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp ↗</a>
+                    <a href="https://github.com/Kittu268" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+                </div>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="contact-form-row">
+                        <input id="contact-name" type="text" placeholder="Your name" required>
+                        <input id="contact-email" type="email" placeholder="Your email" required>
+                    </div>
+                    <textarea id="contact-message" rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+                    <div class="contact-form-actions">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <span id="contact-form-status" class="contact-form-status" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+        <div class="project-modal-backdrop" id="project-modal-backdrop"></div>
+        <div class="project-modal-content">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">×</button>
+            <div id="modal-project-image-wrap" class="modal-image-wrap" hidden>
+                <img id="modal-project-image" src="" alt="Project preview">
+            </div>
+            <div class="modal-body">
+                <h3 id="modal-project-title"></h3>
+                <p id="modal-project-description"></p>
+                <div id="modal-project-tech" class="project-technologies"></div>
+                <div class="modal-actions">
+                    <a id="modal-project-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" hidden>View on GitHub ↗</a>
+                    <a id="modal-project-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" hidden>Live Demo ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+    <footer class="footer">
+        <p>&copy; 2026 Mahesh Bainoor. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://github.com/Kittu268" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/mahesh-bainoor-8042522a1/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.credly.com/users/mahesh-bainoor" target="_blank" rel="noopener noreferrer">Credly</a>
+            <a href="https://www.skills.google/public_profiles/2927fc7b-ddb5-4cfd-b13f-a84a3285031d" target="_blank" rel="noopener noreferrer">GCP</a>
+        </div>
+    </footer>
+
+    <script src="public.js"></script>
+</body>
+
+</html>
